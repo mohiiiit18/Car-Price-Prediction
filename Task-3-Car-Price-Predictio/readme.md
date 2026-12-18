@@ -1,88 +1,85 @@
 # Used Car Price Estimator
 
-A Streamlit application that estimates a used car's selling price from its year, price, mileage, fuel type, seller type, transmission, ownership history, and age.
+A simple Streamlit app that estimates the selling price of a used car. Enter basic details about the car, and the app will return a predicted price in Indian rupees.
 
-This project was developed as part of the CodeAlpha Data Science Internship.
+The project covers data cleaning, exploratory analysis, feature engineering, model training, and a small web interface.
 
-The complete workflow includes:
+## What you can do
 
-- Data preprocessing
-- Exploratory Data Analysis
-- Feature engineering
-- Categorical encoding
-- Model training
-- Model evaluation
-- Best model selection
-- Streamlit web application
+- Enter the car's year, current price, and mileage
+- Choose the fuel type, seller type, and transmission
+- Add the number of previous owners
+- Get an estimated selling price in rupees and lakhs
+- Review the details used for the estimate
 
----
-
-## What the app does
-
-It combines the car details entered in the interface with a saved regression model to show an estimated selling price in rupees and lakhs.
-
-Actual prices vary with vehicle condition, service history, location, and market demand.
-
----
+The estimate is meant to be a starting point. The final price can change based on the car's condition, service history, location, accident history, and local market demand.
 
 ## Details used
 
-The model uses:
+The model looks at:
 
-- Year
-- Present Price
-- Driven Kilometers
-- Fuel Type
-- Selling Type
+- Manufacturing year
+- Present price
+- Kilometers driven
+- Fuel type
+- Seller type
 - Transmission
-- Owner
-- Car Age
+- Previous owners
+- Car age
 
----
+## Models tried
 
-## Models explored
+I trained and compared three regression models:
 
-Three regression algorithms were evaluated:
+- Linear Regression
+- Decision Tree Regression
+- Random Forest Regression
 
-1. Linear Regression
-2. Decision Tree Regression
-3. Random Forest Regression
+The model with the best R² score was saved and used in the Streamlit app.
 
-The model with the best R² score was selected for the final application.
-
----
-
-## Project workflow
+## How the project works
 
 ```text
-Dataset
+Car dataset
    ↓
-Data Cleaning
+Clean the data
    ↓
-Exploratory Data Analysis
+Explore patterns
    ↓
-Feature Engineering
+Create useful features
    ↓
-Train/Test Split
+Split the data
    ↓
-One-Hot Encoding
+Encode categories
    ↓
-Model Training
+Train and compare models
    ↓
-Model Evaluation
+Save the best model
    ↓
-Best Model Selection
-   ↓
-Model Saving
-   ↓
-Streamlit Application
+Use it in the Streamlit app
 ```
 
-## Run locally
+## Run it locally
+
+First, install the required packages:
 
 ```powershell
 python -m pip install -r requirements.txt
+```
+
+Then start the app:
+
+```powershell
 streamlit run app.py
 ```
 
-Open the local URL shown by Streamlit.
+Open the local address shown by Streamlit in your browser.
+
+## Project files
+
+- `app.py` - Streamlit interface and prediction logic
+- `data/` - Used car dataset
+- `models/` - Saved machine learning model
+- `notebooks/` - Analysis and model training work
+- `src/` - Supporting project code
+- `visualizations/` - Charts and graphs
