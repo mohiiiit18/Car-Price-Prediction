@@ -61,6 +61,8 @@ Use it in the Streamlit app
 
 ## Run it locally
 
+Requires Python 3.13 (or 3.12+, as required by `numpy` and `scipy`).
+
 First, install the required packages:
 
 ```powershell
@@ -75,11 +77,17 @@ streamlit run app.py
 
 Open the local address shown by Streamlit in your browser.
 
+## Deployment
+
+- **Main file path:** `app.py`
+- **Dependencies:** `requirements.txt` (runtime packages only, UTF-8 encoded)
+- **Python version:** `.python-version` (`3.13`)
+
 ## Project files
 
 - `app.py` - Streamlit interface and prediction logic
-- `data/` - Used car dataset
-- `models/` - Saved machine learning model
-- `notebooks/` - Analysis and model training work
-- `src/` - Supporting project code
-- `visualizations/` - Charts and graphs
+- `data/` - Used car dataset (`car data.csv`)
+- `models/` - Saved machine learning model (`car_price_model.pkl`)
+- `notebooks/` - Analysis and model training notebook (`car_price_prediction.ipynb`)
+- `requirements.txt` - Production runtime dependencies
+- `.python-version` - Target Python version for deployment platforms
